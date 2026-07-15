@@ -1,0 +1,21 @@
+{
+	"dbConnectionString": "postgres://localhost:57159/postgres",
+	"geolocation": {
+		"data": {
+			"city": "Gumi",
+			"country": {
+				"code": "KR",
+				"name": "South Korea"
+			},
+			"subdivision": {
+				"code": "47",
+				"name": "Gyeongsangbuk-do"
+			},
+			"timezone": "Asia/Seoul",
+			"latitude": 36.1135,
+			"longitude": 128.343,
+			"postalCode": "392"
+		},
+		"timestamp": 1784102143722
+	}
+}

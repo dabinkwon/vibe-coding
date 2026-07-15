@@ -193,7 +193,7 @@ watch(
           </div>
           <input
             :value="passwordInput"
-            type="tel"
+            type="password"
             inputmode="numeric"
             maxlength="4"
             placeholder="비밀번호 (숫자)"

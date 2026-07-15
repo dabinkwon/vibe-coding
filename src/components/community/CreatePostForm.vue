@@ -79,7 +79,7 @@ function submit() {
     </select>
     <input
       :value="form.password"
-      type="tel"
+      type="password"
       inputmode="numeric"
       maxlength="4"
       placeholder="비밀번호 (숫자 4자리)"

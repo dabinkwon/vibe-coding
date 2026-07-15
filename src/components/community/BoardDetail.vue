@@ -160,7 +160,7 @@ watch(
 
     <div class="detail-footer">
       <div class="action-group">
-        <button class="like-button" @click="likePost">❤️ {{ post.likes }}</button>
+        <button class="like-button" @click="likePost"><span class="heart">♥</span> {{ post.likes }}</button>
         <button v-if="!isAuthenticated && !isPasswordMode" class="auth-link" @click="openPasswordMode">수정/삭제 인증</button>
         <template v-else-if="isAuthenticated">
           <button class="secondary-button" @click="editPost">수정</button>

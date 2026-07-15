@@ -34,7 +34,7 @@ const emit = defineEmits(['select'])
     </div>
     <div class="col-views">{{ post.views }}</div>
     <div class="col-likes">
-      <span class="heart">♡</span>
+      <span class="heart">♥</span>
       <span>{{ post.likes }}</span>
     </div>
   </button>

@@ -16,6 +16,30 @@ function sanitizePassword(value) {
   return value.replace(/\D/g, '').slice(0, 4)
 }
 
+function handleKeyDown(e) {
+  // allow control keys: backspace, tab, arrows, delete
+  const allowed = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete']
+  if (allowed.includes(e.key)) return
+  // allow digits only
+  if (!/^[0-9]$/.test(e.key)) {
+    e.preventDefault()
+  }
+}
+
+function handlePaste(e) {
+  const pasted = (e.clipboardData || window.clipboardData).getData('text') || ''
+  const digits = sanitizePassword(pasted)
+  if (digits !== pasted) {
+    e.preventDefault()
+    // insert cleaned digits at cursor
+    const el = e.target
+    const start = el.selectionStart
+    const end = el.selectionEnd
+    const newVal = (el.value.slice(0, start) + digits + el.value.slice(end)).slice(0, 4)
+    form.password = newVal
+  }
+}
+
 function submit() {
   error.message = ''
   if (!form.title.trim() || !form.content.trim()) {
@@ -57,10 +81,13 @@ function submit() {
       :value="form.password"
       type="password"
       inputmode="numeric"
+      pattern="\\d{4}"
       maxlength="4"
       placeholder="비밀번호 (숫자 4자리)"
       class="field"
       @input="form.password = sanitizePassword($event.target.value)"
+      @keydown="handleKeyDown"
+      @paste="handlePaste"
     />
     <textarea v-model="form.content" rows="5" placeholder="내용" class="field" />
     <div class="actions">

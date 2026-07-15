@@ -45,6 +45,27 @@ const editForm = reactive({
 })
 const isPasswordMode = ref(false)
 
+function sanitizePasswordInput(value) {
+  return String(value || '').replace(/\D/g, '').slice(0, 4)
+}
+
+function handlePasswordKeyDown(e) {
+  const allowed = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete']
+  if (allowed.includes(e.key)) return
+  if (!/^[0-9]$/.test(e.key)) {
+    e.preventDefault()
+  }
+}
+
+function handlePasswordPaste(e) {
+  const pasted = (e.clipboardData || window.clipboardData).getData('text') || ''
+  const digits = sanitizePasswordInput(pasted)
+  if (digits !== pasted) {
+    e.preventDefault()
+    emit('update:password-input', digits)
+  }
+}
+
 function likePost() {
   if (props.post) {
     emit('like-post', props.post.id)
@@ -172,10 +193,13 @@ watch(
           </div>
           <input
             :value="passwordInput"
-            type="number"
+            type="text"
             inputmode="numeric"
+            pattern="\\d{4}"
             placeholder="비밀번호 (숫자)"
-            @input="emit('update:password-input', $event.target.value.slice(0, 4))"
+            @input="emit('update:password-input', sanitizePasswordInput($event.target.value))"
+            @keydown="handlePasswordKeyDown"
+            @paste="handlePasswordPaste"
             class="password-input"
           />
           <button class="secondary-button compact" @click="verifyPassword">확인</button>

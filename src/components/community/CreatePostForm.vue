@@ -10,15 +10,29 @@ const form = reactive({
   category: '맛집'
 })
 
+const error = reactive({ message: '' })
+
+function sanitizePassword(value) {
+  return value.replace(/\D/g, '').slice(0, 4)
+}
+
 function submit() {
-  if (!form.title.trim() || !form.content.trim() || !form.password.trim()) {
+  error.message = ''
+  if (!form.title.trim() || !form.content.trim()) {
+    error.message = '제목과 내용을 입력해주세요.'
+    return
+  }
+
+  const pass = String(form.password || '')
+  if (!/^\d{4}$/.test(pass)) {
+    error.message = '비밀번호는 숫자 4자리여야 합니다.'
     return
   }
 
   emit('submit', {
     title: form.title.trim(),
     content: form.content.trim(),
-    password: form.password.trim(),
+    password: pass,
     category: form.category
   })
 
@@ -39,11 +53,20 @@ function submit() {
       <option value="행사/축제">행사/축제</option>
       <option value="기타">기타</option>
     </select>
-    <input v-model="form.password" type="password" maxlength="4" placeholder="비밀번호 (숫자 4자리)" class="field" />
+    <input
+      :value="form.password"
+      type="password"
+      inputmode="numeric"
+      maxlength="4"
+      placeholder="비밀번호 (숫자 4자리)"
+      class="field"
+      @input="form.password = sanitizePassword($event.target.value)"
+    />
     <textarea v-model="form.content" rows="5" placeholder="내용" class="field" />
     <div class="actions">
       <button type="submit" class="submit-button">등록</button>
     </div>
+    <p v-if="error.message" class="error-text">{{ error.message }}</p>
   </form>
 </template>
 

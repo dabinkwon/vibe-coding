@@ -129,7 +129,7 @@ watch(
     </div>
 
     <template v-else>
-      <p class="summary">{{ post.summary }}</p>
+      <p v-if="post.summary && post.summary !== post.content" class="summary">{{ post.summary }}</p>
       <p class="content">{{ post.content }}</p>
     </template>
 

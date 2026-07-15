@@ -3,30 +3,36 @@
 
     <div :class="['message', sender]">
 
-      <p class="text">
-        {{ message }}
-      </p>
+        <p class="text">
+          {{ displayMessage }}
+        </p>
 
-    </div>
+        <button v-if="hasFullToggle" class="toggle-btn" @click="toggleFull">{{ showFull ? '간략히' : '더 보기' }}</button>
+
+      </div>
 
   </div>
 </template>
 
 <script setup>
 
-defineProps({
+import { ref, computed } from 'vue';
 
-  sender:{
-    type:String,
-    default:'bot'
-  },
+const props = defineProps({
+  sender: { type: String, default: 'bot' },
+  message: { type: String, required: true },
+  fullMessage: { type: String, default: null }
+});
 
-  message:{
-    type:String,
-    required:true
-  }
+const showFull = ref(false);
 
-})
+const hasFullToggle = computed(() => {
+  return typeof props.fullMessage === 'string' && props.fullMessage && props.fullMessage !== props.message;
+});
+
+const displayMessage = computed(() => (showFull.value && props.fullMessage) ? props.fullMessage : props.message);
+
+function toggleFull() { showFull.value = !showFull.value; }
 
 </script>
 
@@ -151,6 +157,8 @@ from{
         translateY(10px);
 
 }
+
+
 
 to{
 

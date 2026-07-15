@@ -79,15 +79,15 @@ function submit() {
     </select>
     <input
       :value="form.password"
-      type="password"
+      type="tel"
       inputmode="numeric"
-      pattern="\\d{4}"
       maxlength="4"
       placeholder="비밀번호 (숫자 4자리)"
       class="field"
       @input="form.password = sanitizePassword($event.target.value)"
       @keydown="handleKeyDown"
       @paste="handlePaste"
+      required
     />
     <textarea v-model="form.content" rows="5" placeholder="내용" class="field" />
     <div class="actions">

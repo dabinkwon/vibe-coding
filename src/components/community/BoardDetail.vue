@@ -193,9 +193,9 @@ watch(
           </div>
           <input
             :value="passwordInput"
-            type="text"
+            type="tel"
             inputmode="numeric"
-            pattern="\\d{4}"
+            maxlength="4"
             placeholder="비밀번호 (숫자)"
             @input="emit('update:password-input', sanitizePasswordInput($event.target.value))"
             @keydown="handlePasswordKeyDown"

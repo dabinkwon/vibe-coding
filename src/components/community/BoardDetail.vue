@@ -161,8 +161,27 @@ watch(
     <div class="detail-footer">
       <div class="action-group">
         <button class="like-button" @click="likePost"><span class="heart">♥</span> {{ post.likes }}</button>
-        <button v-if="!isAuthenticated && !isPasswordMode" class="auth-link" @click="openPasswordMode">수정/삭제 인증</button>
-        <template v-else-if="isAuthenticated">
+
+        <div v-if="!isAuthenticated" class="auth-inline">
+          <button v-if="!isPasswordMode" class="auth-link" @click="openPasswordMode">수정/삭제 인증</button>
+          <div v-else class="inline-auth">
+            <input
+              :value="passwordInput"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="비밀번호"
+              @input="emit('update:password-input', sanitizePasswordInput($event.target.value))"
+              @keydown="handlePasswordKeyDown"
+              @paste="handlePasswordPaste"
+              class="password-input inline"
+            />
+            <button class="secondary-button compact" @click="verifyPassword">확인</button>
+            <button class="auth-cancel" type="button" @click="isPasswordMode = false">취소</button>
+          </div>
+        </div>
+
+        <template v-else>
           <button class="secondary-button" @click="editPost">수정</button>
           <button class="secondary-button danger" @click="deletePost">삭제</button>
         </template>
@@ -171,7 +190,7 @@ watch(
     </div>
 
     <div class="detail-layout">
-      <div class="detail-content">
+    <div class="detail-content">
         <div class="comment-box">
           <h4>댓글 {{ post.comments?.length || 0 }}</h4>
           <textarea :value="commentText" rows="3" placeholder="댓글을 입력해보세요" @input="emit('update:comment-text', $event.target.value)" />
@@ -185,27 +204,7 @@ watch(
         </div>
       </div>
 
-      <aside class="detail-side">
-        <div v-if="isPasswordMode" class="password-box">
-          <div class="password-head">
-            <p class="password-title">글 수정/삭제</p>
-            <button class="icon-button" type="button" @click="isPasswordMode = false">✕</button>
-          </div>
-          <input
-            :value="passwordInput"
-            type="password"
-            inputmode="numeric"
-            maxlength="4"
-            placeholder="비밀번호 (숫자)"
-            @input="emit('update:password-input', sanitizePasswordInput($event.target.value))"
-            @keydown="handlePasswordKeyDown"
-            @paste="handlePasswordPaste"
-            class="password-input"
-          />
-          <button class="secondary-button compact" @click="verifyPassword">확인</button>
-          <p v-if="passwordError" class="error-text">{{ passwordError }}</p>
-        </div>
-      </aside>
+      <aside class="detail-side" />
     </div>
   </article>
 
@@ -335,6 +334,30 @@ h4 {
   grid-template-columns: 2fr 1fr;
   gap: 1rem;
   align-items: start;
+}
+
+.auth-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inline-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.password-input.inline {
+  width: 6.5rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.auth-cancel {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
 }
 
 .detail-content,

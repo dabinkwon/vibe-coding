@@ -162,7 +162,19 @@ watch(searchTerm, () => {
 </script>
 
 <template>
-  <section class="community-shell">
+  <section id="community" class="community-shell">
+    <header class="community-header">
+      <div>
+        <p class="eyebrow">Community board</p>
+        <h2>실시간으로 소통하는 부산 커뮤니티</h2>
+        <p class="description">검색하고, 읽고, 댓글을 남기며 다른 여행자와 이야기를 나눠보세요.</p>
+      </div>
+      <button class="write-button" @click="toggleCreateForm">
+        <span class="plus-icon">✎</span>
+        글쓰기
+      </button>
+    </header>
+
     <div class="search-card">
       <select v-model="searchField" class="search-select">
         <option value="all">전체</option>
@@ -172,14 +184,6 @@ watch(searchTerm, () => {
       </select>
       <input v-model="searchTerm" type="text" placeholder="검색어를 입력하세요..." class="search-input" />
       <button class="search-button" type="button">검색</button>
-    </div>
-
-    <div class="board-head">
-      <h2>전체 게시글</h2>
-      <button class="write-button" @click="toggleCreateForm">
-        <span class="plus-icon">✎</span>
-        글쓰기
-      </button>
     </div>
 
     <div class="board-card">
@@ -230,14 +234,44 @@ watch(searchTerm, () => {
 
 <style scoped>
 .community-shell {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  width: min(1180px, calc(100% - 32px));
+  margin: 40px auto 0;
+  padding: 28px;
   min-height: 100vh;
-  background: #f8fafc;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 18px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.community-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.4rem;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: #475569;
 }
 
 .search-card,
@@ -245,9 +279,9 @@ watch(searchTerm, () => {
 .detail-card,
 .modal-card {
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.05);
 }
 
 .search-card {
@@ -258,10 +292,10 @@ watch(searchTerm, () => {
 
 .search-select,
 .search-input {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.7rem 0.9rem;
-  background: #f8fafc;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  background: #f8fbff;
   font: inherit;
   color: #334155;
   outline: none;
@@ -277,24 +311,11 @@ watch(searchTerm, () => {
 
 .search-button {
   border: none;
-  border-radius: 10px;
-  padding: 0.7rem 1rem;
-  background: #1f2937;
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  background: #2563eb;
   color: white;
   cursor: pointer;
-}
-
-.board-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.2rem;
-}
-
-.board-head h2 {
-  margin: 0;
-  color: #334155;
-  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -303,12 +324,13 @@ watch(searchTerm, () => {
   align-items: center;
   gap: 0.4rem;
   border: none;
-  border-radius: 10px;
-  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
   background: #2563eb;
   color: white;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
 }
 
 .board-card {
@@ -354,6 +376,15 @@ watch(searchTerm, () => {
 }
 
 @media (max-width: 768px) {
+  .community-shell {
+    padding: 20px;
+  }
+
+  .community-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .search-card {
     flex-direction: column;
   }

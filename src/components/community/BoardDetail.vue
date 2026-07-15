@@ -228,8 +228,8 @@ h4 {
 .tag {
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #eef6ff;
+  color: #2563eb;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -277,13 +277,15 @@ h4 {
 }
 
 .primary-button {
-  background: #111827;
+  background: #2563eb;
   color: #fff;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.16);
 }
 
 .secondary-button {
-  background: #f8fafc;
+  background: #f8fbff;
   color: #334155;
+  border: 1px solid rgba(37, 99, 235, 0.14);
 }
 
 .like-button {
@@ -327,10 +329,10 @@ h4 {
 
 .password-box {
   padding: 0.85rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(37, 99, 235, 0.14);
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+  background: #f8fbff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
 }
 
 .password-head {

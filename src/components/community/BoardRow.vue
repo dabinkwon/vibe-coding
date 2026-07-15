@@ -47,8 +47,8 @@ const emit = defineEmits(['select'])
   gap: 0.75rem;
   align-items: center;
   width: 100%;
-  padding: 0.9rem 0.3rem;
-  border: 1px solid #f1f5f9;
+  padding: 0.95rem 0.4rem;
+  border: 1px solid rgba(226, 232, 240, 0.95);
   border-radius: 16px;
   background: #fff;
   text-align: left;
@@ -60,7 +60,7 @@ const emit = defineEmits(['select'])
 .board-row.active {
   border-color: #93c5fd;
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
-  background: #f8fbff;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
 }
 
 .col-number,
@@ -128,7 +128,7 @@ p {
 .category-badge {
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: #dbeafe;
+  background: #eff6ff;
   color: #2563eb;
   font-size: 0.75rem;
   font-weight: 700;
